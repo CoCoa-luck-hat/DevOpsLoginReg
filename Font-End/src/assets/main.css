@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Kanit';
+    src: url('./font/Kanit-Regular.ttf');
+    font-style: normal;
+}
+
+*{
+    font-family: 'Kanit',sans-serif !important;
+}

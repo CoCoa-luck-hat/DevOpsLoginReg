@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: DB_LibraryHub1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: DevOpsLibraryHub
+      MYSQL_USER: user
+      MYSQL_PASSWORD: 1234
+    ports:
+      - "3340:3306"
+    volumes:
+      - mysql_data1:/var/lib/mysql
+    networks:
+      - LibraryHub1
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin_LibraryHub1
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "8040:80"
+    networks:
+      - LibraryHub1
+
+networks:
+  LibraryHub1:
+volumes:
+  mysql_data1:
